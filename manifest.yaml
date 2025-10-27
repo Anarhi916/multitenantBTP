@@ -1,36 +1,44 @@
 applications:
+  # ---------------- UI5 FRONTEND ----------------
+  - name: bp-ui
+    path: project1/dist
+    buildpacks:
+      - staticfile_buildpack
+    memory: 64M
+    routes:
+      - route: bp-ui.cfapps.us10-001.hana.ondemand.com
   # Application
-  - name: employee-list
+  - name: bp-list
     instance: 1
     path: srv
     routes:
-      - route: emp-list-28Apr.cfapps.us10-001.hana.ondemand.com
+      - route: bp-list-ZZBB.cfapps.us10-001.hana.ondemand.com
     memory: 128M
     timeout: 180
     buildpacks:
       - nodejs_buildpack
     services:
-      - xsuaa-emp-list
-      - saas-registry-emp
+      - xsuaa-bp-list
+      - saas-registry-bp
   #Approuter
-  - name: approuter-emp
+  - name: approuter-bp
     path: approuter
     routes:
-      - route: approuter-emp-list.cfapps.us10-001.hana.ondemand.com
+      - route: approuter-bp-list.cfapps.us10-001.hana.ondemand.com
     memory: 128M
     buildpacks:
       - nodejs_buildpack
     services:
-      - xsuaa-emp-list
+      - xsuaa-bp-list
       
     env:
 
-      TENANT_HOST_PATTERN: 'approuter-emp-list(.*).cfapps.us10-001.hana.ondemand.com'
+      TENANT_HOST_PATTERN: 'approuter-bp-list(.*).cfapps.us10-001.hana.ondemand.com'
       destinations: >
         [
           {
-            "name": "emp-dest",
-            "url":  "https://emp-list-28Apr.cfapps.us10-001.hana.ondemand.com",            
+            "name": "bp-dest",
+            "url":  "https://bp-list-ZZBB.cfapps.us10-001.hana.ondemand.com",            
             "forwardAuthToken": true
           }
         ]

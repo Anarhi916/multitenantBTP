@@ -1,0 +1,2 @@
+sap.ui.define(["sap/ui/core/mvc/Controller","sap/ui/model/json/JSONModel"],(e,t)=>{"use strict";return e.extend("project1.controller.View1",{onInit(){this._fetchData()},_fetchData:async function(){try{const e=await fetch("/emp/getemplist");const o=await e.json();const s=new t({bussinessPartners:o});this.getView().setModel(s,"bpModel")}catch(e){console.error("error:",e)}}})});
+//# sourceMappingURL=View1.controller.js.map

@@ -1,0 +1,31 @@
+<mvc:View controllerName="project1.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="My Multitenant app">
+        <Table
+            id="bp-list"
+            items="{bpModel>/bussinessPartners}"
+            mode="MultiSelect">
+            <columns>
+                <Column  >
+                    <Text text="Name"/>
+                </Column>
+                <Column>
+                    <Text text="Role"/>
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <Text
+                            text="{bpModel>name}"
+                        />
+                        <Text
+                            text="{bpModel>Role}"
+                        />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </Page>
+</mvc:View>

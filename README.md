@@ -17,7 +17,7 @@ npm i
 CLI command:
 ```
 cd security
-cf create-service xsuaa application xsuaa-emp-list -c xs-security/json
+cf create-service xsuaa application xsuaa-bp-list -c xs-security.json
 ```
 
 ## To run this application locally:

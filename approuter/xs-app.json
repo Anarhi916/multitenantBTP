@@ -1,9 +1,16 @@
 {
+  "welcomeFile": "/app/index.html",
   "routes": [
+    {
+      "source": "^/app/(.*)$",
+      "target": "$1",
+      "localDir": "./ui5",
+      "cacheControl": "no-cache, no-store, must-revalidate"
+    },
     {
       "source": "^/emp",
       "target": "/",
-      "destination": "emp-dest"
+      "destination": "bp-dest"
     }
   ]
 }

@@ -25,13 +25,13 @@ app.get("/getemplist", checkScope, (req, res, next) => {
 
 app.put("/callback/v1.0/tenants/:tenantId", (req, res) => {
   let consumerSubdomain = req.body.subscribedSubdomain;
-  let tenantUrl = `https://approuter-emp-list${consumerSubdomain}.cfapps.us10-001.hana.ondemand.com`;
+  let tenantUrl = `https://approuter-bp-list${consumerSubdomain}.cfapps.us10-001.hana.ondemand.com`;
   res.status(200).send(tenantUrl);
 });
 
 app.delete("/callback/v1.0/tenants/:tenantId", (req, res) => {
   let consumerSubdomain = req.body.subscribedSubdomain;
-  let tenantUrl = `https://approuter-emp-list${consumerSubdomain}.cfapps.us10-001.hana.ondemand.com`;
+  let tenantUrl = `https://approuter-bp-list${consumerSubdomain}.cfapps.us10-001.hana.ondemand.com`;
   res.status(200).send(tenantUrl);
 });
 
